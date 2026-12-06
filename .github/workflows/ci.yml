@@ -46,11 +46,5 @@ jobs:
       - name: Halmos
         run: FOUNDRY_PROFILE=halmos halmos --match-contract QleanPQAccountHalmos
 
-      - name: Aderyn
-        run: |
-          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Cyfrin/aderyn/releases/download/aderyn-v0.6.8/aderyn-installer.sh | sh
-          aderyn . --output aderyn-report.md
-      - uses: actions/upload-artifact@v4
-        with:
-          name: aderyn-report
-          path: aderyn-report.md
+      - name: Forge lint (second static analyzer; Aderyn was retired by Cyfrin)
+        run: forge lint src -D warnings

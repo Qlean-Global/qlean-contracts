@@ -12,7 +12,7 @@ must map to at least one test below.
 | Foundry fork tests | Run against the real canonical Safe v1.3.0, v1.4.1 and v1.5.0 bytecode |
 | Foundry FFI | Call the pinned C13 Rust signer to produce real signatures in tests |
 | Slither | Static analysis (CI gate: no high/medium findings) |
-| Aderyn | Second static analyzer |
+| `forge lint` | Second static analyzer (replaces Aderyn, which Cyfrin retired; `forge lint src -D warnings` in CI) |
 | Halmos | Symbolic tests for `_validate`, config-change paths and initialization |
 
 ## Test categories
@@ -60,16 +60,16 @@ calls), 5 real-C13, 27 Safe integration (9 per Safe version, real C13 signatures
 | I12 never reverts | unit `test_Hybrid_Rejects_GarbageSafeTxEncoding`, `test_RevertingVerifier_CountsAsInvalid`, `test_Rejects_BadLengths`; fuzz; Halmos `check_IsValidSignatureNeverReverts` |
 | I13 both entry points agree | unit `test_Legacy_EntryPoint_SameDecision`; fuzz `testFuzz_EntryPointsAgree`; Safe v1.3.0/v1.4.1 (legacy) and v1.5.0 suites |
 
-Tooling status: Slither run and triaged (`docs/audit/slither.md`). **Halmos and Aderyn could not be installed
-on the Windows dev machine** (Halmos needs MSVC for `safe-pysha3`; Aderyn has no Windows binary and its
-source build needs MinGW `dlltool`). Both run in CI on Linux (`.github/workflows/ci.yml`); the Halmos
-properties in `test/halmos/` have not been executed yet.
+Tooling status (first CI run, 2026-12-06): tests, Slither (`--fail-high`, findings triaged in
+`docs/audit/slither.md`), **Halmos: 4/4 properties pass** (`FOUNDRY_PROFILE=halmos`), and `forge lint -D warnings`
+clean. Aderyn was dropped: Cyfrin retired it and its installer no longer runs. Halmos does not install on the
+Windows dev machine (needs MSVC for `safe-pysha3`); it runs in CI on Linux.
 
 ## Audit checklist (before mainnet use)
 
-- [x] All invariants I1-I13 covered and passing (Halmos properties pending first CI run)
-- [ ] Slither + Aderyn clean (or every finding triaged in writing) - Slither done, Aderyn pending (CI)
-- [ ] Halmos properties proven (written, pending first CI run)
+- [x] All invariants I1-I13 covered and passing
+- [x] Slither + forge lint clean (or every finding triaged in writing)
+- [x] Halmos properties proven (4/4 in CI)
 - [x] Safe integration green for v1.3.0, v1.4.1, v1.5.0 (unmodified sources compiled locally; mainnet-fork run against canonical bytecode still to do)
 - [x] Verifier pin re-checked against upstream (`script/check-verifier-pin.sh`)
 - [x] Gas benchmarks recorded (`docs/contracts.md` §7)

@@ -57,7 +57,9 @@ Notes:
 - Safe sources compile with solc 0.7.6 via `compilation_restrictions`; tests load artifacts by path
   (`test/helpers/SafeHarness.sol`). Never import Safe sources from 0.8 code.
 - Deployed addresses: `docs/deployments.md` (Sepolia, 2026-12-06).
-- Halmos does not install on this Windows machine (needs MSVC for `safe-pysha3`); run it on Linux/WSL.
+- Halmos: `FOUNDRY_PROFILE=halmos halmos --match-contract QleanPQAccountHalmos` (Linux/CI only; it does not install
+  on this Windows machine). Second static analyzer: `forge lint src -D warnings` (Aderyn is retired).
+- CI: GitHub Actions on `Qlean-Global/qlean-contracts` (tests, Slither, Halmos, forge lint).
 
 ## Conventions
 
