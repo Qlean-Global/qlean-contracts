@@ -44,7 +44,7 @@ jobs:
         run: python -m slither . --fail-high # medium/low findings are triaged in docs/audit/slither.md
 
       - name: Halmos
-        run: halmos --match-contract QleanPQAccountHalmos
+        run: FOUNDRY_PROFILE=halmos halmos --match-contract QleanPQAccountHalmos
 
       - name: Aderyn
         run: |

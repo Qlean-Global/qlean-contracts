@@ -39,3 +39,12 @@ fail_on_revert = false
 [rpc_endpoints]
 sepolia = "${SEPOLIA_RPC_URL}"
 mainnet = "${MAINNET_RPC_URL}"
+
+# Halmos: no Safe sources and no extra compiler profiles (multi-profile builds make Foundry rewrite `new X()`
+# in tests into vm.deployCode, which Halmos does not support). Run: FOUNDRY_PROFILE=halmos halmos ...
+[profile.halmos]
+test = "test/halmos"
+additional_compiler_profiles = []
+compilation_restrictions = []
+ffi = false
+dynamic_test_linking = false
