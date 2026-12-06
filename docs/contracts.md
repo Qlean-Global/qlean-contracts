@@ -249,6 +249,9 @@ floor, 16 gas per non-zero calldata byte) a 2-of-3 Hybrid execution is about **0
 64-gas-per-byte floor (as already measured on Sepolia upstream) it would be about 0.6M gas. At 0.13 gwei
 and ETH at about $1,387 that is roughly **$0.10 per execution**.
 
+Configuration changes measured on Sepolia (Glamsterdam) from the browser Signer: `requestChange` (AddKey, real C13
+signature, new pending-change slot) **428,292 gas**; `vetoChange` succeeded (pending entry cleared).
+
 **Glamsterdam (EIP-8037) changes creation costs.** Measured on Sepolia, where Glamsterdam is live: verifier
 deployment 2.05M gas, factory + implementation 12.74M gas, **PQ Account creation 1.29M gas** (local
 pre-Glamsterdam estimates: ~0.4M, ~2.4M, ~0.2M). Safe executions create almost no new state, so they are
