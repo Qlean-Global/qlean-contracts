@@ -13,3 +13,6 @@ Slither 0.11.6, run 2026-12-06 on `src/` (vendored verifier, `lib/` and `test/` 
 | unindexed-event-address | Info | events | Fixed: `Initialized`, `WalletChanged`, `VerifierChanged` now index their addresses |
 | unused-state | Info | `PQ_SIG_OFFSET` | False positive: used in calldata slices in `_validate` |
 | cyclomatic-complexity | Info | `_checkChange` | Accepted: one branch per change type, fully unit-tested |
+
+CI runs `slither . --fail-high`: any new high-severity finding fails the build; medium and lower findings must be
+triaged in this file.
