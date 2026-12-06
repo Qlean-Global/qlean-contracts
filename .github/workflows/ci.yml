@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true # not recursive: lib/sphincs-minus has its own submodules we do not need
+
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python deps
+        run: python -m pip install pycryptodome slither-analyzer halmos
+
+      - name: Verifier pin
+        run: bash script/check-verifier-pin.sh
+
+      - name: Build C13 test signer
+        run: cd lib/sphincs-minus/signers/signer-wasm && cargo build --release --bin signer-c13
+
+      - name: Cache C13 test signatures
+        uses: actions/cache@v4
+        with:
+          path: .c13cache
+          key: c13-${{ hashFiles('test/**/*.sol', 'src/**/*.sol') }}
+          restore-keys: c13-
+
+      - name: Build
+        run: forge build
+
+      - name: Tests (unit, fuzz, invariant, real C13, Safe v1.3.0/1.4.1/1.5.0)
+        run: forge test -vv
+
+      - name: Slither
+        run: python -m slither .
+
+      - name: Halmos
+        run: halmos --match-contract QleanPQAccountHalmos
+
+      - name: Aderyn
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Cyfrin/aderyn/releases/download/aderyn-v0.6.8/aderyn-installer.sh | sh
+          aderyn . --output aderyn-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aderyn-report
+          path: aderyn-report.md
