@@ -51,9 +51,10 @@ code presence checked on both on 2026-12-06):
 | `SafeProxyFactory` v1.5.0 | `0x14F2982D601c9458F93bd70B218933A6f8165e7b` |
 | `CompatibilityFallbackHandler` v1.5.0 | `0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4` |
 
-No Safe has been created on Sepolia yet; Safe integration is tested locally against the unmodified Safe
-v1.3.0 / v1.4.1 / v1.5.0 sources (`test/SafeIntegration.t.sol`). Real Safes on Sepolia come with the web app
-(milestones M4/M5).
+Test Safe on Sepolia: `0x3ffBA8B90Ac60fAA1d7fdcb2BBC4e95a360F739b` (canonical v1.5.0 via `SafeProxyFactory`, owner = the
+public smoke PQ Account, threshold 1, canonical fallback handler), tx
+`0x1335a741ce5ee71326865b01e0370e29bfa0d3eb2baca6c539176c691eef8fb2`, 1,186,706 gas. Its Protection Status reads as
+**Quantum mode**. Anyone can sign for it (public test keys): never send real value.
 
 ## Ethereum mainnet
 
