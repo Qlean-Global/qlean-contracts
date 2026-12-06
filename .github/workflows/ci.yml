@@ -47,4 +47,4 @@ jobs:
         run: FOUNDRY_PROFILE=halmos halmos --match-contract QleanPQAccountHalmos
 
       - name: Forge lint (second static analyzer; Aderyn was retired by Cyfrin)
-        run: forge lint src -D warnings
+        run: FOUNDRY_PROFILE=ci forge lint src -D warnings

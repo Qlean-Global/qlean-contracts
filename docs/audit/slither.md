@@ -16,3 +16,6 @@ Slither 0.11.6, run 2026-12-06 on `src/` (vendored verifier, `lib/` and `test/` 
 
 CI runs `slither . --fail-high`: any new high-severity finding fails the build; medium and lower findings must be
 triaged in this file.
+
+`forge lint` (Foundry stable, CI) reports the same categories (`missing-zero-check`, `require-revert-in-loop`,
+`reentrancy-events`); they are excluded in `foundry.toml` `[profile.ci.lint]` with the same justifications.

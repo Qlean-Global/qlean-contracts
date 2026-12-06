@@ -48,3 +48,14 @@ additional_compiler_profiles = []
 compilation_restrictions = []
 ffi = false
 dynamic_test_linking = false
+
+# CI lint profile (Foundry stable). Lint IDs below exist in stable but not in older nightlies, so they live here.
+[profile.ci]
+
+[profile.ci.lint]
+# Triaged in docs/audit/slither.md (same findings as Slither); src/ is kept identical to the Sepolia deployment.
+#  - missing-zero-check: factory/verifier/wallet addresses are validated where it matters (code length, mode rule)
+#  - require-revert-in-loop: initialize reverts on an invalid key inside the key loop by design
+#  - reentrancy-events: createAccount emits after initializing its own freshly created clone
+exclude_lints = ["missing-zero-check", "require-revert-in-loop", "reentrancy-events"]
+
