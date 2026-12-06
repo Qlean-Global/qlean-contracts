@@ -101,7 +101,7 @@ typed data (see contracts.md §3.5); the Signer is not involved in that signatur
   < 1 s target; the UI shows a progress state. Signing runs in a Web Worker so the page stays responsive.
 - **Parallel signing (implemented 2026-12-06):** grind (R, digest) once, build the 7 independent FORS trees in 7
   parallel workers, then finish (FORS public key, hypertree, packing). Output is byte-identical to the upstream
-  sequential signer (tested). Node with 7 worker threads: ~1.6 s (from ~4.1 s). The remaining time is the grind
+  sequential signer (tested). Node with 7 worker threads: ~1.6 s (from ~4.1 s); **owner's browser: 1.25 s (from 3.3 s)**, approval VALID on Sepolia. The remaining time is the grind
   and the two hypertree layers, which stay sequential. Browsers without nested workers fall back to sequential.
 - WASM module: 67 KB (21 KB gzip), no imports, plain `extern "C"` ABI; output is byte-identical to the
   pinned native upstream signer (keys and signatures), checked in `packages/c13-wasm/test`.
